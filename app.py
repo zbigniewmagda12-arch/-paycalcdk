@@ -401,6 +401,7 @@ HTML_TEMPLATE = """
         <div class="saved-note">{{ t.saved_notice }}</div>
 
         <form id="calc-form" method="POST" action="/?lang={{ lang }}">
+            <input type="hidden" name="lang" value="{{ lang }}">
             <div class="section-title">{{ t.sec_1 }}</div>
             <div class="grid">
                 <div class="form-group">
@@ -802,7 +803,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </html>
 """
 
-@app.route("/robots.txt")
+@app.route("/robots.txt", methods=["GET", "HEAD"])
 def robots_txt():
     content = (
         "User-agent: *\n"
@@ -811,19 +812,22 @@ def robots_txt():
     )
     return content, 200, {"Content-Type": "text/plain; charset=utf-8"}
 
-@app.route("/sitemap.xml")
+@app.route("/sitemap.xml", methods=["GET", "HEAD"])
 def sitemap_xml():
     xml = """<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://paycalcdk.onrender.com/</loc>
   </url>
-</urlset>"""
+  <url>
+    <loc>https://paycalcdk.onrender.com/?lang=pl</loc>
+  </url>
+</urlset>""".strip()
     return xml, 200, {"Content-Type": "application/xml; charset=utf-8"}
 
 @app.route("/", methods=["GET", "POST"])
 def index():
-    lang = request.args.get("lang")
+    lang = request.args.get("lang") or request.form.get("lang")
     if lang not in ("pl", "en"):
         accept_lang = request.headers.get("Accept-Language", "")
         lang = "pl" if "pl" in accept_lang.lower() else "en"
