@@ -25,17 +25,17 @@ TRANSLATIONS = {
         "ot_hours": "Nadgodziny (liczba godzin)",
         "ot_hours_hint": "Godziny ponad normę",
         "ot_pct": "Procent stawki nadgodzin (%)",
-        "ot_pct_hint": "Np. 50% (gdy zakład płaci 50%), 100% lub 150%",
+        "ot_pct_hint": "Np. 50%, 100% lub 150%",
         "ot_rate": "Stawka za nadgodziny (DKK) – opcjonalnie ręcznie",
-        "ot_rate_hint": "Zostaw 0, aby liczyło z % stawki podstawowej, lub wpisz kwotę",
+        "ot_rate_hint": "0 = liczy z % stawki podstawowej lub wpisz kwotę",
         "sick_hours": "Godziny chorobowe (Sygeløn)",
         "sick_hours_hint": "Godziny na chorobowym / L4",
         "sick_rate": "Stawka za chorobowe (DKK)",
         "sick_rate_hint": "Np. 137.43 DKK, ~131 DKK lub 100% stawki",
         "hourly_bonus": "Dodatek za każdą godzinę (DKK/h)",
-        "hourly_bonus_hint": "Np. dodatek zmianowy / chłodnia liczony × godziny",
+        "hourly_bonus_hint": "Dodatek zmianowy / chłodnia × godziny",
         "bonus": "Inne dodatki ryczałtowe brutto (DKK)",
-        "bonus_hint": "Nocki, regulacje, premie wpisane kwotowo",
+        "bonus_hint": "Nocki, regulacje, premie kwotowe",
         "fritvalg_pct": "Konto Fritvalgskonto (%)",
         "fritvalg_hint": "Dodatek odkładany przez firmę (zwykle 9% lub 0%)",
         "sec_3": "3. Podatki SKAT, emerytura, Feriepenge i przelewy",
@@ -54,7 +54,7 @@ TRANSLATIONS = {
         "other_ded": "Inne potrącenia po podatku (DKK)",
         "other_ded_hint": "Np. związki, mieszkanie firmowe, inne potrącenia",
         "second_account": "Przelew na drugie konto / subkonto (DKK)",
-        "second_account_hint": "Np. OVERFØRT TIL na DataLøn – odejmie od wypłaty na główne konto",
+        "second_account_hint": "Np. OVERFØRT TIL na DataLøn – odejmie od wypłaty",
         "feriepenge": "Naliczaj <strong>Feriepenge (12,5%)</strong> od wynagrodzenia (standard dla pracowników godzinowych)",
         "round_taxes": "Zaokrąglaj podatki AM-bidrag i A-skat do pełnych koron (jak na pasku Zenegy / DataLøn)",
         "pln_rate": "Kurs wymiany DKK → PLN (do podglądu w złotówkach)",
@@ -113,13 +113,13 @@ TRANSLATIONS = {
         "ot_pct": "Overtime rate percentage (%)",
         "ot_pct_hint": "E.g. 50%, 100% or 150%",
         "ot_rate": "Overtime hourly rate (DKK) – optional manual override",
-        "ot_rate_hint": "Leave 0 to compute from % of base rate, or enter custom rate",
+        "ot_rate_hint": "0 = from % of base rate or custom amount",
         "sick_hours": "Sick leave hours (Sygeløn)",
         "sick_hours_hint": "Sick hours",
         "sick_rate": "Sick pay hourly rate (DKK)",
         "sick_rate_hint": "E.g. 137.43 DKK, ~131 DKK or 100% rate",
         "hourly_bonus": "Per-hour allowance (DKK/h)",
-        "hourly_bonus_hint": "E.g. shift / cold storage allowance × hours",
+        "hourly_bonus_hint": "Shift / cold storage allowance × hours",
         "bonus": "Other fixed gross allowances (DKK)",
         "bonus_hint": "Night shifts, adjustments, flat bonuses",
         "fritvalg_pct": "Fritvalgskonto savings (%)",
@@ -140,7 +140,7 @@ TRANSLATIONS = {
         "other_ded": "Other post-tax deductions (DKK)",
         "other_ded_hint": "E.g. union fees, housing, other deductions",
         "second_account": "Transfer to second account / sub-account (DKK)",
-        "second_account_hint": "E.g. OVERFØRT TIL on DataLøn – deducted from main account payout",
+        "second_account_hint": "E.g. OVERFØRT TIL on DataLøn – deducted from payout",
         "feriepenge": "Calculate <strong>Feriepenge (12.5%)</strong> holiday pay (standard for hourly workers)",
         "round_taxes": "Round AM-bidrag and A-skat to whole DKK (like Zenegy / DataLøn payslip)",
         "pln_rate": "Exchange rate DKK → EUR / PLN (optional preview)",
@@ -189,8 +189,7 @@ HTML_TEMPLATE = """
         :root {
             --primary: #c8102e;
             --primary-dark: #9e0b23;
-            --bg: #f4f6f9;
-            --card: #ffffff;
+            --card: rgba(255, 255, 255, 0.96);
             --text: #1f2937;
             --muted: #6b7280;
             --border: #e5e7eb;
@@ -198,138 +197,167 @@ HTML_TEMPLATE = """
             --blue: #1d4ed8;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-        body { background: var(--bg); color: var(--text); line-height: 1.5; padding: 15px; }
-        .container { max-width: 740px; margin: 0 auto; }
+        body {
+            background:
+                radial-gradient(circle at 12% 8%, rgba(200, 16, 46, 0.08), transparent 38%),
+                radial-gradient(circle at 88% 12%, rgba(29, 78, 216, 0.09), transparent 42%),
+                radial-gradient(circle at 50% 100%, rgba(5, 150, 105, 0.06), transparent 50%),
+                linear-gradient(160deg, #edf2f8 0%, #e4ebf4 52%, #dbe4f0 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.5;
+            padding: 18px 15px;
+            min-height: 100vh;
+        }
+        .container { max-width: 760px; margin: 0 auto; }
 
-        .top-bar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+        .top-bar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 10px; }
         .lang-btn {
             text-decoration: none;
             font-size: 0.85rem;
             font-weight: 600;
-            padding: 6px 12px;
+            padding: 6px 13px;
             border-radius: 20px;
-            background: #e5e7eb;
+            background: rgba(255, 255, 255, 0.8);
             color: #374151;
+            border: 1px solid rgba(203, 213, 225, 0.9);
             transition: all 0.2s;
         }
-        .lang-btn.active { background: var(--primary); color: #ffffff; }
+        .lang-btn:hover { background: #ffffff; border-color: var(--primary); color: var(--primary); }
+        .lang-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
 
-        header { text-align: center; margin-bottom: 18px; padding: 8px 10px; }
-        header h1 { font-size: 1.65rem; color: var(--primary); margin-bottom: 5px; }
-        header p { color: var(--muted); font-size: 0.95rem; }
+        header {
+            text-align: center;
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(6px);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        }
+        header h1 { font-size: 1.7rem; color: var(--primary); margin-bottom: 4px; }
+        header p { color: #4b5563; font-size: 0.95rem; }
 
         .ad-slot {
-            background: #e9ecef;
-            border: 1px dashed #adb5bd;
-            color: #6c757d;
+            background: rgba(248, 250, 252, 0.82);
+            border: 1px dashed #cbd5e1;
+            color: #64748b;
             text-align: center;
-            padding: 16px 10px;
-            border-radius: 8px;
+            padding: 14px 10px;
+            border-radius: 10px;
             margin-bottom: 18px;
             font-size: 0.82rem;
         }
 
         .card {
             background: var(--card);
-            border-radius: 12px;
-            padding: 22px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.9);
             margin-bottom: 20px;
         }
 
         .preset-box {
             background: #f8fafc;
-            border: 1px solid var(--border);
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 18px;
+            border: 1px solid #e2e8f0;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 14px;
             text-align: center;
         }
-        .preset-box span { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+        .preset-box span { display: block; font-size: 0.84rem; color: #475569; margin-bottom: 10px; font-weight: 600; }
         .preset-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
         .btn-preset {
             background: #ffffff;
             border: 1px solid #cbd5e1;
-            padding: 7px 12px;
-            border-radius: 6px;
-            font-size: 0.82rem;
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 0.83rem;
             font-weight: 600;
             color: #334155;
             cursor: pointer;
+            transition: all 0.15s;
         }
-        .btn-preset:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-preset:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
         .btn-reset { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
 
         .saved-note {
             font-size: 0.78rem;
             color: var(--muted);
-            margin-bottom: 14px;
+            margin-bottom: 16px;
             text-align: right;
         }
 
         .section-title {
-            font-size: 1.05rem;
+            font-size: 1.06rem;
             font-weight: 700;
             margin-bottom: 14px;
-            padding-bottom: 6px;
-            border-bottom: 2px solid var(--bg);
+            padding-bottom: 7px;
+            border-bottom: 2px solid #f1f5f9;
             color: #111827;
         }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        @media (max-width: 540px) { .grid { grid-template-columns: 1fr; } }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+        @media (max-width: 580px) { .grid { grid-template-columns: 1fr; gap: 12px; } }
 
-        .form-group { margin-bottom: 12px; }
-        label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; color: #374151; }
-        .hint { font-size: 0.77rem; color: var(--muted); font-weight: 400; display: block; }
+        .form-group { margin-bottom: 4px; display: flex; flex-direction: column; justify-content: space-between; }
+        label { display: block; font-size: 0.89rem; font-weight: 600; margin-bottom: 6px; color: #1f2937; }
+        .hint { font-size: 0.76rem; color: var(--muted); font-weight: 400; display: block; margin-top: 2px; line-height: 1.35; }
         input {
             width: 100%;
             padding: 10px 12px;
-            border: 1px solid var(--border);
+            border: 1px solid #d1d5db;
             border-radius: 8px;
             font-size: 1rem;
-            background: #fafafa;
+            background: #f9fafb;
+            transition: border-color 0.15s, background 0.15s;
         }
-        input:focus { outline: none; border-color: var(--primary); background: #fff; }
+        input:focus { outline: none; border-color: var(--primary); background: #ffffff; }
 
         .checkbox-group {
             display: flex;
             align-items: center;
             gap: 10px;
-            margin: 10px 0;
-            background: #f9fafb;
-            padding: 10px 12px;
+            margin: 12px 0;
+            background: #f8fafc;
+            padding: 11px 14px;
             border-radius: 8px;
-            border: 1px solid var(--border);
+            border: 1px solid #e2e8f0;
         }
         .checkbox-group input { width: 18px; height: 18px; accent-color: var(--primary); flex-shrink: 0; }
-        .checkbox-group label { margin: 0; cursor: pointer; }
+        .checkbox-group label { margin: 0; cursor: pointer; font-weight: 500; }
+
+        .pln-box { margin-top: 14px; margin-bottom: 8px; }
 
         button.btn-calc {
             width: 100%;
-            background: var(--primary);
+            background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: white;
             border: none;
             padding: 14px;
-            font-size: 1.05rem;
+            font-size: 1.06rem;
             font-weight: 700;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
-            margin-top: 10px;
-            transition: background 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 6px 16px rgba(200, 16, 46, 0.22);
+            transition: transform 0.15s, filter 0.15s;
         }
-        button.btn-calc:hover { background: var(--primary-dark); }
+        button.btn-calc:hover { filter: brightness(1.04); transform: translateY(-1px); }
 
         .result-box { border-left: 5px solid var(--green); }
         .netto-highlight {
-            background: #ecfdf5;
-            padding: 16px;
-            border-radius: 10px;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            padding: 18px;
+            border-radius: 12px;
             text-align: center;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
+            border: 1px solid #a7f3d0;
         }
-        .netto-highlight span { display: block; font-size: 0.9rem; color: #065f46; font-weight: 600; }
-        .netto-highlight strong { font-size: 2rem; color: var(--green); }
-        .netto-pln { font-size: 0.95rem; color: #047857; margin-top: 4px; }
+        .netto-highlight span { display: block; font-size: 0.92rem; color: #065f46; font-weight: 600; }
+        .netto-highlight strong { font-size: 2.05rem; color: var(--green); }
+        .netto-pln { font-size: 0.96rem; color: #047857; margin-top: 4px; font-weight: 600; }
 
         .main-account-box {
             background: #eff6ff;
@@ -343,8 +371,8 @@ HTML_TEMPLATE = """
         .main-account-box strong { font-size: 1.35rem; color: var(--blue); }
 
         table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
-        td { padding: 9px 4px; border-bottom: 1px solid var(--border); }
-        td:last-child { text-align: right; font-weight: 600; }
+        td { padding: 9px 6px; border-bottom: 1px solid var(--border); }
+        td:last-child { text-align: right; font-weight: 600; white-space: nowrap; }
         tr.deduction td:last-child { color: #dc2626; }
         tr.addition td:last-child { color: var(--green); }
         tr.summary-row td { background: #f8fafc; font-weight: 700; }
@@ -352,12 +380,12 @@ HTML_TEMPLATE = """
         .affiliate-box {
             background: linear-gradient(135deg, #1e293b, #0f172a);
             color: white;
-            padding: 18px;
-            border-radius: 10px;
-            margin-top: 18px;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
             text-align: center;
         }
-        .affiliate-box h3 { font-size: 1rem; margin-bottom: 6px; }
+        .affiliate-box h3 { font-size: 1.02rem; margin-bottom: 6px; }
         .affiliate-box p { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 12px; }
         .btn-aff {
             display: inline-block;
@@ -366,10 +394,10 @@ HTML_TEMPLATE = """
             font-weight: 700;
             text-decoration: none;
             padding: 10px 18px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 0.9rem;
         }
-        footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 25px; padding-bottom: 20px; }
+        footer { text-align: center; font-size: 0.8rem; color: #4b5563; margin-top: 24px; padding-bottom: 20px; }
     </style>
 </head>
 <body>
@@ -418,7 +446,7 @@ HTML_TEMPLATE = """
                 </div>
             </div>
 
-            <div class="section-title" style="margin-top: 14px;">{{ t.sec_2 }}</div>
+            <div class="section-title" style="margin-top: 20px;">{{ t.sec_2 }}</div>
             <div class="grid">
                 <div class="form-group">
                     <label>{{ t.ot_hours }}
@@ -470,7 +498,7 @@ HTML_TEMPLATE = """
                 </div>
             </div>
 
-            <div class="section-title" style="margin-top: 14px;">{{ t.sec_3 }}</div>
+            <div class="section-title" style="margin-top: 20px;">{{ t.sec_3 }}</div>
             <div class="grid">
                 <div class="form-group">
                     <label>{{ t.fradrag }}
@@ -522,7 +550,7 @@ HTML_TEMPLATE = """
                 </div>
             </div>
 
-            <div class="checkbox-group">
+            <div class="checkbox-group" style="margin-top: 16px;">
                 <input type="checkbox" id="feriepenge" name="feriepenge" {% if form.feriepenge %}checked{% endif %}>
                 <label for="feriepenge">{{ t.feriepenge|safe }}</label>
             </div>
@@ -532,7 +560,7 @@ HTML_TEMPLATE = """
                 <label for="round_taxes">{{ t.round_taxes }}</label>
             </div>
 
-            <div class="form-group">
+            <div class="form-group pln-box">
                 <label>{{ t.pln_rate }}</label>
                 <input type="number" step="0.01" id="pln_rate" name="pln_rate" value="{{ form.pln_rate }}">
             </div>
