@@ -14,8 +14,8 @@ TRANSLATIONS = {
         "btn_month": "Miesiąc (160.33h + ATP 99.00)",
         "btn_ot50": "Nadgodziny 50% (przelicznik)",
         "btn_sick_example": "Chorobowe 148h @ 137.43",
-        "btn_clear_saved": "Wyzeruj wszystkie pola i pamięć",
-        "saved_notice": "Przeglądarka automatycznie zapamiętuje Twoje ostatnie ustawienia na tym urządzeniu.",
+        "btn_clear_saved": "Wyzeruj wszystkie pola",
+        "saved_notice": "Każde nowe wejście na stronę startuje z czystymi ustawieniami — Twoje poprzednie kwoty nie zostają dla kolejnej osoby.",
         "sec_1": "1. Godziny i stawka podstawowa",
         "hours": "Liczba godzin zwykłych",
         "hours_hint": "Np. 160.33 (miesiąc) lub 74 (2 tyg.)",
@@ -100,8 +100,8 @@ TRANSLATIONS = {
         "btn_month": "Monthly (160.33h + ATP 99.00)",
         "btn_ot50": "Overtime 50% (rate %)",
         "btn_sick_example": "Sick pay 148h @ 137.43",
-        "btn_clear_saved": "Zero out all fields & memory",
-        "saved_notice": "Your browser automatically saves your last entered values on this device.",
+        "btn_clear_saved": "Zero out all fields",
+        "saved_notice": "Every fresh page load starts with clean defaults — your previous numbers are not left behind for the next person.",
         "sec_1": "1. Regular Hours & Base Rate",
         "hours": "Regular working hours",
         "hours_hint": "E.g. 160.33 (monthly) or 74 (bi-weekly)",
@@ -711,7 +711,6 @@ HTML_TEMPLATE = """
 </div>
 
 <script>
-const STORAGE_KEY = "paycalcdk_form_v3";
 const FIELD_IDS = [
     "hours", "rate", "ot_hours", "ot_pct", "ot_rate",
     "sick_hours", "sick_rate", "hourly_bonus", "bonus",
@@ -721,38 +720,9 @@ const FIELD_IDS = [
 ];
 const CHECKBOX_IDS = ["feriepenge", "round_taxes"];
 
-function saveFormState() {
-    const data = {};
-    FIELD_IDS.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) data[id] = el.value;
-    });
-    CHECKBOX_IDS.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) data[id] = el.checked;
-    });
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
-}
-
-function loadFormState() {
-    try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const data = JSON.parse(raw);
-        FIELD_IDS.forEach(id => {
-            const el = document.getElementById(id);
-            if (el && data[id] !== undefined) el.value = data[id];
-        });
-        CHECKBOX_IDS.forEach(id => {
-            const el = document.getElementById(id);
-            if (el && typeof data[id] === "boolean") el.checked = data[id];
-        });
-    } catch (e) {}
-}
-
 function clearSaved() {
     try {
-        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem("paycalcdk_form_v3");
         localStorage.removeItem("paycalcdk_form_v2");
     } catch (e) {}
 
@@ -767,8 +737,6 @@ function clearSaved() {
 
     const resCard = document.getElementById("result-card");
     if (resCard) resCard.remove();
-
-    saveFormState();
 }
 
 function resetExtraFields() {
@@ -791,13 +759,11 @@ function setPreset(hours, atp, fradrag) {
     document.getElementById("fradrag").value = fradrag;
     document.getElementById("feriepenge").checked = true;
     document.getElementById("round_taxes").checked = true;
-    saveFormState();
 }
 
 function setOtPct(pct) {
     document.getElementById("ot_pct").value = pct;
     document.getElementById("ot_rate").value = "0";
-    saveFormState();
 }
 
 function setSickExample() {
@@ -813,24 +779,13 @@ function setSickExample() {
     document.getElementById("netto_feriepenge").value = "0";
     document.getElementById("feriepenge").checked = false;
     document.getElementById("round_taxes").checked = true;
-    saveFormState();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    const hasPostResult = {{ "true" if result else "false" }};
-    if (!hasPostResult) {
-        loadFormState();
-    } else {
-        saveFormState();
-    }
-    FIELD_IDS.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener("change", saveFormState);
-    });
-    CHECKBOX_IDS.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener("change", saveFormState);
-    });
+    try {
+        localStorage.removeItem("paycalcdk_form_v3");
+        localStorage.removeItem("paycalcdk_form_v2");
+    } catch (e) {}
 });
 </script>
 </body>
