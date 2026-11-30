@@ -546,23 +546,29 @@ HTML_TEMPLATE = """
         <div class="netto-highlight">
             <span>{{ t.res_netto_label }}</span>
             <strong>{{ "%.2f"|format(result.netto) }} DKK</strong>
-            <div class="netto-pln">≈ {{ "%.2f"|format(result.netto_pln) }} PLN ({{ t.res_pln_info }} {{ form.pln_rate }})</div>
+            {% if result.pln_rate > 0 %}
+            <div class="netto-pln">≈ {{ "%.2f"|format(result.netto_pln) }} PLN ({{ t.res_pln_info }} {{ result.pln_rate }})</div>
+            {% endif %}
         </div>
 
         {% if result.second_account > 0 %}
         <div class="main-account-box">
             <span>{{ t.res_main_label }}</span>
             <strong>{{ "%.2f"|format(result.main_payout) }} DKK</strong>
+            {% if result.pln_rate > 0 %}
             <div class="netto-pln" style="color: #1d4ed8;">≈ {{ "%.2f"|format(result.main_payout_pln) }} PLN</div>
+            {% endif %}
         </div>
         {% endif %}
 
         <div class="section-title">{{ t.res_breakdown }}</div>
         <table>
+            {% if result.base_gross > 0 or result.hours > 0 %}
             <tr>
                 <td>{{ t.row_base }} ({{ form.hours }} {{ t.unit_h }})</td>
                 <td>{{ "%.2f"|format(result.base_gross) }} DKK</td>
             </tr>
+            {% endif %}
             {% if result.ot_gross > 0 %}
             <tr>
                 <td>{{ t.row_ot }} ({{ form.ot_hours }} {{ t.unit_h }}, {{ "%.2f"|format(result.effective_ot_rate) }} DKK/h)</td>
@@ -774,9 +780,9 @@ function setSickExample() {
     document.getElementById("sick_rate").value = "137.43";
     document.getElementById("pension_pct").value = "4";
     document.getElementById("atp").value = "0";
-    document.getElementById("fradrag").value = "6302";
+    document.getElementById("fradrag").value = "6350";
     document.getElementById("tax_pct").value = "38";
-    document.getElementById("netto_feriepenge").value = "1450.46";
+    document.getElementById("netto_feriepenge").value = "0";
     document.getElementById("feriepenge").checked = false;
     document.getElementById("round_taxes").checked = true;
     saveFormState();
@@ -943,6 +949,7 @@ def index():
         main_payout_pln = round(main_payout * pln_rate, 2)
 
         result = {
+            "hours": hours,
             "base_gross": base_gross,
             "ot_gross": ot_gross,
             "effective_ot_rate": effective_ot_rate,
@@ -963,6 +970,7 @@ def index():
             "other_ded": other_ded,
             "second_account": second_account,
             "netto": netto,
+            "pln_rate": pln_rate,
             "netto_pln": netto_pln,
             "main_payout": main_payout,
             "main_payout_pln": main_payout_pln
