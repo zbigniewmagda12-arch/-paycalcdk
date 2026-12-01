@@ -83,10 +83,9 @@ TRANSLATIONS = {
         "row_second_acc": "- Przelew na drugie konto / subkonto",
         "row_main_payout": "Przelew na konto główne",
         "unit_h": "godz.",
-        "aff_title": "💸 Wysyłasz wypłatę do Polski? Nie trać na kursie banku!",
-        "aff_desc": "Duńskie banki pobierają nawet 3–4% ukrytej marży za przewalutowanie. Sprawdź przelew po kursie międzybankowym.",
-        "aff_btn": "Sprawdź darmowy przelew DKK → PLN",
-        "aff_alert": "Tutaj wstawisz swój link polecający do Wise lub Revolut!",
+        "charity_title": "❤️ Pomóż chorym dzieciom – Fundacja ISKIERKA",
+        "charity_desc": "Otwiera oficjalną stronę darowizn w nowej karcie. Wpłata trafia bezpośrednio do Fundacji ISKIERKA.",
+        "charity_btn": "Wesprzyj Fundację ISKIERKA",
         "footer": "Kalkulator ma charakter poglądowy. Wyniki mogą się nieznacznie różnić w zależności od systemu płacowego (Zenegy / DataLøn) i zapisów na pasku (Lønseddel)."
     },
     "en": {
@@ -169,10 +168,9 @@ TRANSLATIONS = {
         "row_second_acc": "- Transfer to second account / sub-account",
         "row_main_payout": "Main bank account payout",
         "unit_h": "hrs",
-        "aff_title": "💸 Sending money abroad from Denmark? Don't lose on bank fees!",
-        "aff_desc": "Danish banks charge up to 3–4% in hidden exchange markups. Check real mid-market transfers.",
-        "aff_btn": "Check Low-Cost International Transfer",
-        "aff_alert": "Insert your Wise or Revolut affiliate link here!",
+        "charity_title": "❤️ Help Sick Children – Fundacja ISKIERKA",
+        "charity_desc": "Opens the official donation page in a new tab. Contributions go directly to Fundacja ISKIERKA.",
+        "charity_btn": "Support Fundacja ISKIERKA",
         "footer": "This calculator provides an estimate. Actual payout may vary slightly depending on payroll system (Zenegy / DataLøn) and payslip terms (Lønseddel)."
     }
 }
@@ -377,26 +375,30 @@ HTML_TEMPLATE = """
         tr.addition td:last-child { color: var(--green); }
         tr.summary-row td { background: #f8fafc; font-weight: 700; }
 
-        .affiliate-box {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            color: white;
+        .charity-box {
+            background: linear-gradient(135deg, #14532d, #166534);
+            color: #ffffff;
             padding: 20px;
             border-radius: 12px;
             margin-top: 20px;
             text-align: center;
+            box-shadow: 0 8px 20px rgba(20, 83, 45, 0.22);
         }
-        .affiliate-box h3 { font-size: 1.02rem; margin-bottom: 6px; }
-        .affiliate-box p { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 12px; }
-        .btn-aff {
+        .charity-box h3 { font-size: 1.04rem; margin-bottom: 6px; }
+        .charity-box p { font-size: 0.85rem; color: #dcfce7; margin-bottom: 14px; }
+        .btn-charity {
             display: inline-block;
-            background: #38bdf8;
-            color: #0f172a;
+            background: #ffffff;
+            color: #14532d;
             font-weight: 700;
             text-decoration: none;
-            padding: 10px 18px;
+            padding: 11px 20px;
             border-radius: 8px;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
+            transition: transform 0.15s, background 0.15s;
         }
+        .btn-charity:hover { background: #f0fdf4; transform: translateY(-1px); }
+
         footer { text-align: center; font-size: 0.8rem; color: #4b5563; margin-top: 24px; padding-bottom: 20px; }
     </style>
 </head>
@@ -696,16 +698,16 @@ HTML_TEMPLATE = """
             </tr>
             {% endif %}
         </table>
-
-        <div class="affiliate-box">
-            <h3>{{ t.aff_title }}</h3>
-            <p>{{ t.aff_desc }}</p>
-            <a href="#" class="btn-aff" onclick="alert('{{ t.aff_alert }}')">{{ t.aff_btn }}</a>
-        </div>
     </div>
     {% endif %}
 
-    <div class="ad-slot">{{ t.ad_bottom }}</div>
+    <div class="charity-box">
+        <h3>{{ t.charity_title }}</h3>
+        <p>{{ t.charity_desc }}</p>
+        <a href="https://fundacjaiskierka.pl/wesprzyj/" target="_blank" rel="noopener noreferrer" class="btn-charity">{{ t.charity_btn }}</a>
+    </div>
+
+    <div class="ad-slot" style="margin-top: 20px;">{{ t.ad_bottom }}</div>
 
     <footer>{{ t.footer }}</footer>
 </div>
