@@ -7,7 +7,7 @@ TRANSLATIONS = {
         "title": "Kalkulator Wypłaty Dania 2026 – Policz Netto (Lønseddel)",
         "header_title": "🇩🇰 Kalkulator Wypłaty Dania",
         "header_sub": "Poglądowy kalkulator do typowych rozliczeń godzinowych i weryfikacji duńskiego paska (lønseddel)",
-        "scope_note": "Uwaga: kalkulator służy do szybkiego, orientacyjnego liczenia typowych rozliczeń godzinowych i weryfikacji pasków wypłaty. Specyficzne branże (np. służba zdrowia, Region, gmina) czy rozbudowane dodatki za dyżury, święta i własne układy zbiorowe mogą liczyć się inaczej.",
+        "scope_note": "Uwaga: kalkulator służy do szybkiego, orientacyjnego liczenia typowych rozliczeń godzinowych i weryfikacji pasków wypłaty. W służbie zdrowia, Regionie, gminie czy innych branżach z własnymi układami zbiorowymi możesz wpisać własne kwoty dodatków za dyżury, święta i dni wolne z paska — kalkulator nie zastępuje jednak oficjalnych tabel konkretnego układu.",
         "quick_period": "Szybki wybór okresu / szablonu:",
         "btn_14d": "2 tygodnie (74h + ATP 49.50)",
         "btn_month": "Miesiąc (160.33h + ATP 99.00)",
@@ -20,7 +20,7 @@ TRANSLATIONS = {
         "hours_hint": "Np. 160.33 (miesiąc) lub 74 (2 tyg.)",
         "rate": "Stawka godzinowa (DKK brutto)",
         "rate_hint": "Twoja podstawowa stawka z umowy",
-        "sec_2": "2. Nadgodziny, chorobowe i dodatki",
+        "sec_2": "2. Nadgodziny, dyżury, chorobowe i dodatki",
         "ot_hours": "Nadgodziny (liczba godzin)",
         "ot_hours_hint": "Godziny ponad normę",
         "ot_pct": "Procent stawki nadgodzin (%)",
@@ -32,7 +32,9 @@ TRANSLATIONS = {
         "sick_rate": "Stawka za chorobowe (DKK)",
         "sick_rate_hint": "Np. 137.43 DKK, ~131 DKK lub 100% stawki",
         "hourly_bonus": "Dodatek za każdą godzinę (DKK/h)",
-        "hourly_bonus_hint": "Dodatek zmianowy / chłodnia × godziny",
+        "hourly_bonus_hint": "Dodatek zmianowy / wieczorny / chłodnia × godziny",
+        "shift_duty_bonus": "Dodatki za dyżury, święta i dni wolne (DKK brutto)",
+        "shift_duty_bonus_hint": "Np. suma dodatków z paska w służbie zdrowia / Regionie / gminie",
         "bonus": "Inne dodatki ryczałtowe brutto (DKK)",
         "bonus_hint": "Nocki, regulacje, premie kwotowe",
         "fritvalg_pct": "Konto Fritvalgskonto (%)",
@@ -71,7 +73,8 @@ TRANSLATIONS = {
         "row_ot": "Nadgodziny",
         "row_sick": "Wynagrodzenie chorobowe (Sygeløn)",
         "row_hourly_bonus": "Dodatki godzinowe",
-        "row_bonus": "Dodatki ryczałtowe (nocki / regulacje / premie)",
+        "row_shift_duty_bonus": "Dodatki za dyżury, święta i dni wolne",
+        "row_bonus": "Inne dodatki ryczałtowe (nocki / regulacje / premie)",
         "row_gross": "Suma wynagrodzenia brutto (Bruttoløn)",
         "row_fp_gross": "+ Odłożono na Feriepenge (12,5% na konto urlopowe)",
         "row_fv_gross": "+ Odłożono na Fritvalgskonto",
@@ -113,7 +116,7 @@ TRANSLATIONS = {
         "title": "Denmark Salary Calculator 2026 – Net Pay (Lønseddel)",
         "header_title": "🇩🇰 Denmark Salary Calculator",
         "header_sub": "Estimate calculator for typical hourly pay and checking your Danish payslip (lønseddel)",
-        "scope_note": "Note: this calculator is an estimate tool for typical hourly pay and checking payslips. Specific sectors (such as healthcare, Region, or municipality) or complex shift/holiday rules and collective agreements may calculate pay differently.",
+        "scope_note": "Note: this calculator is an estimate tool for typical hourly pay and checking payslips. In healthcare, Region, municipality, or other sectors with specific collective agreements, you can enter your own shift, holiday, and day-off allowances from your payslip — though it does not replace official union rate tables.",
         "quick_period": "Quick pay period / preset:",
         "btn_14d": "Bi-weekly (74h + ATP 49.50)",
         "btn_month": "Monthly (160.33h + ATP 99.00)",
@@ -126,7 +129,7 @@ TRANSLATIONS = {
         "hours_hint": "E.g. 160.33 (monthly) or 74 (bi-weekly)",
         "rate": "Hourly wage (DKK gross)",
         "rate_hint": "Your base hourly rate from contract",
-        "sec_2": "2. Overtime, Sick Pay & Allowances",
+        "sec_2": "2. Overtime, On-Call Shifts, Sick Pay & Allowances",
         "ot_hours": "Overtime hours",
         "ot_hours_hint": "Extra hours worked",
         "ot_pct": "Overtime rate percentage (%)",
@@ -138,7 +141,9 @@ TRANSLATIONS = {
         "sick_rate": "Sick pay hourly rate (DKK)",
         "sick_rate_hint": "E.g. 137.43 DKK, ~131 DKK or 100% rate",
         "hourly_bonus": "Per-hour allowance (DKK/h)",
-        "hourly_bonus_hint": "Shift / cold storage allowance × hours",
+        "hourly_bonus_hint": "Shift / evening / cold storage allowance × hours",
+        "shift_duty_bonus": "On-call, holiday & day-off allowances (DKK gross)",
+        "shift_duty_bonus_hint": "E.g. total shift/holiday supplements from healthcare / Region / municipality payslip",
         "bonus": "Other fixed gross allowances (DKK)",
         "bonus_hint": "Night shifts, adjustments, flat bonuses",
         "fritvalg_pct": "Fritvalgskonto savings (%)",
@@ -177,7 +182,8 @@ TRANSLATIONS = {
         "row_ot": "Overtime pay",
         "row_sick": "Sick pay (Sygeløn)",
         "row_hourly_bonus": "Per-hour allowances",
-        "row_bonus": "Fixed allowances (night / adjustments / bonuses)",
+        "row_shift_duty_bonus": "On-call, holiday & day-off allowances",
+        "row_bonus": "Other fixed allowances (night / adjustments / bonuses)",
         "row_gross": "Total Gross Salary (Bruttoløn)",
         "row_fp_gross": "+ Accrued Feriepenge (12.5% holiday account)",
         "row_fv_gross": "+ Accrued Fritvalgskonto",
@@ -550,6 +556,12 @@ HTML_TEMPLATE = """
                     <input type="number" step="0.01" id="hourly_bonus" name="hourly_bonus" value="{{ form.hourly_bonus }}">
                 </div>
                 <div class="form-group">
+                    <label>{{ t.shift_duty_bonus }}
+                        <span class="hint">{{ t.shift_duty_bonus_hint }}</span>
+                    </label>
+                    <input type="number" step="0.01" id="shift_duty_bonus" name="shift_duty_bonus" value="{{ form.shift_duty_bonus }}">
+                </div>
+                <div class="form-group">
                     <label>{{ t.bonus }}
                         <span class="hint">{{ t.bonus_hint }}</span>
                     </label>
@@ -686,6 +698,12 @@ HTML_TEMPLATE = """
                 <td>{{ "%.2f"|format(result.hourly_bonus_total) }} DKK</td>
             </tr>
             {% endif %}
+            {% if result.shift_duty_bonus > 0 %}
+            <tr>
+                <td>{{ t.row_shift_duty_bonus }}</td>
+                <td>{{ "%.2f"|format(result.shift_duty_bonus) }} DKK</td>
+            </tr>
+            {% endif %}
             {% if result.bonus > 0 %}
             <tr>
                 <td>{{ t.row_bonus }}</td>
@@ -806,7 +824,7 @@ HTML_TEMPLATE = """
 <script>
 const FIELD_IDS = [
     "hours", "rate", "ot_hours", "ot_pct", "ot_rate",
-    "sick_hours", "sick_rate", "hourly_bonus", "bonus",
+    "sick_hours", "sick_rate", "hourly_bonus", "shift_duty_bonus", "bonus",
     "fritvalg_pct", "fradrag", "tax_pct", "pension_pct",
     "atp", "netto_feriepenge", "tax_free_refund",
     "other_ded", "second_account", "pln_rate"
@@ -837,6 +855,7 @@ function resetExtraFields() {
     document.getElementById("ot_rate").value = "0";
     document.getElementById("sick_hours").value = "0";
     document.getElementById("hourly_bonus").value = "0";
+    document.getElementById("shift_duty_bonus").value = "0";
     document.getElementById("bonus").value = "0";
     document.getElementById("fritvalg_pct").value = "0";
     document.getElementById("netto_feriepenge").value = "0";
@@ -925,6 +944,7 @@ def index():
         "sick_hours": "0",
         "sick_rate": "131.00",
         "hourly_bonus": "0",
+        "shift_duty_bonus": "0",
         "bonus": "0",
         "fritvalg_pct": "0",
         "pension_pct": "2",
@@ -950,6 +970,7 @@ def index():
         sick_hours = float(request.form.get("sick_hours") or 0)
         sick_rate = float(request.form.get("sick_rate") or 0)
         hourly_bonus = float(request.form.get("hourly_bonus") or 0)
+        shift_duty_bonus = float(request.form.get("shift_duty_bonus") or 0)
         bonus = float(request.form.get("bonus") or 0)
         fritvalg_pct = float(request.form.get("fritvalg_pct") or 0)
         pension_pct = float(request.form.get("pension_pct") or 0)
@@ -973,6 +994,7 @@ def index():
             "sick_hours": sick_hours,
             "sick_rate": sick_rate,
             "hourly_bonus": hourly_bonus,
+            "shift_duty_bonus": shift_duty_bonus,
             "bonus": bonus,
             "fritvalg_pct": fritvalg_pct,
             "pension_pct": pension_pct,
@@ -994,7 +1016,7 @@ def index():
         sick_gross = sick_hours * sick_rate
         active_hours = hours + ot_hours + sick_hours
         hourly_bonus_total = round(active_hours * hourly_bonus, 2)
-        total_gross = base_gross + ot_gross + sick_gross + hourly_bonus_total + bonus
+        total_gross = base_gross + ot_gross + sick_gross + hourly_bonus_total + shift_duty_bonus + bonus
 
         pension = round(total_gross * (pension_pct / 100.0), 2)
         after_pension_and_atp = max(0.0, total_gross - pension - atp)
@@ -1007,7 +1029,7 @@ def index():
         raw_askat = taxable_income * (tax_pct / 100.0)
         a_skat = float(round(raw_askat)) if round_taxes else round(raw_askat, 2)
 
-        fp_eligible_gross = base_gross + ot_gross + hourly_bonus_total + bonus
+        fp_eligible_gross = base_gross + ot_gross + hourly_bonus_total + shift_duty_bonus + bonus
         feriepenge_gross = round(fp_eligible_gross * 0.125, 2) if feriepenge else 0.0
         feriepenge_tax = 0.0
         if feriepenge_gross > 0:
@@ -1031,6 +1053,7 @@ def index():
             "effective_ot_rate": effective_ot_rate,
             "sick_gross": sick_gross,
             "hourly_bonus_total": hourly_bonus_total,
+            "shift_duty_bonus": shift_duty_bonus,
             "bonus": bonus,
             "total_gross": total_gross,
             "pension": pension,
