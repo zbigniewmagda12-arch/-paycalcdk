@@ -6,9 +6,8 @@ TRANSLATIONS = {
     "pl": {
         "title": "Kalkulator Wypłaty Dania 2026 – Policz Netto (Lønseddel)",
         "header_title": "🇩🇰 Kalkulator Wypłaty Dania",
-        "header_sub": "Sprawdź swoją wypłatę na rękę (netto) i zweryfikuj duński pasek (lønseddel)",
-        "ad_top": "[Miejsce na reklamę Google AdSense – Baner Górny 728x90 / Responsywny]",
-        "ad_bottom": "[Miejsce na reklamę Google AdSense – Baner Dolny / Artykułowy]",
+        "header_sub": "Poglądowy kalkulator do typowych rozliczeń godzinowych i weryfikacji duńskiego paska (lønseddel)",
+        "scope_note": "Uwaga: kalkulator służy do szybkiego, orientacyjnego liczenia typowych rozliczeń godzinowych i weryfikacji pasków wypłaty. Specyficzne branże (np. służba zdrowia, Region, gmina) czy rozbudowane dodatki za dyżury, święta i własne układy zbiorowe mogą liczyć się inaczej.",
         "quick_period": "Szybki wybór okresu / szablonu:",
         "btn_14d": "2 tygodnie (74h + ATP 49.50)",
         "btn_month": "Miesiąc (160.33h + ATP 99.00)",
@@ -62,6 +61,11 @@ TRANSLATIONS = {
         "res_netto_label": "Szacowana wypłata netto łącznie:",
         "res_main_label": "Na konto główne (po przelewie na drugie konto):",
         "res_pln_info": "przy kursie",
+        "res_assumptions_prefix": "Założenia wyliczenia:",
+        "assump_round_on": "zaokrąglanie podatków do pełnych koron: TAK",
+        "assump_round_off": "zaokrąglanie podatków do pełnych koron: NIE",
+        "assump_fp_on": "Feriepenge 12,5%: TAK",
+        "assump_fp_off": "Feriepenge 12,5%: NIE",
         "res_breakdown": "Szczegółowe rozliczenie (jak na Lønseddel):",
         "row_base": "Wynagrodzenie podstawowe",
         "row_ot": "Nadgodziny",
@@ -103,14 +107,13 @@ TRANSLATIONS = {
         "charity_title": "❤️ Pomóż chorym dzieciom – Fundacja ISKIERKA",
         "charity_desc": "Otwiera oficjalną stronę darowizn w nowej karcie. Wpłata trafia bezpośrednio do Fundacji ISKIERKA.",
         "charity_btn": "Wesprzyj Fundację ISKIERKA",
-        "footer": "Kalkulator ma charakter poglądowy. Wyniki mogą się nieznacznie różnić w zależności od systemu płacowego (Zenegy / DataLøn) i zapisów na pasku (Lønseddel)."
+        "footer": "Kalkulator ma charakter poglądowy. Wyniki mogą się nieznacznie różnić w zależności od branży, układu zbiorowego, systemu płacowego (Zenegy / DataLøn) i zapisów na pasku (Lønseddel)."
     },
     "en": {
         "title": "Denmark Salary Calculator 2026 – Net Pay (Lønseddel)",
         "header_title": "🇩🇰 Denmark Salary Calculator",
-        "header_sub": "Quickly calculate your net take-home pay and verify your Danish payslip (lønseddel)",
-        "ad_top": "[Google AdSense Ad Slot – Top Banner 728x90 / Responsive]",
-        "ad_bottom": "[Google AdSense Ad Slot – Bottom / In-Article Banner]",
+        "header_sub": "Estimate calculator for typical hourly pay and checking your Danish payslip (lønseddel)",
+        "scope_note": "Note: this calculator is an estimate tool for typical hourly pay and checking payslips. Specific sectors (such as healthcare, Region, or municipality) or complex shift/holiday rules and collective agreements may calculate pay differently.",
         "quick_period": "Quick pay period / preset:",
         "btn_14d": "Bi-weekly (74h + ATP 49.50)",
         "btn_month": "Monthly (160.33h + ATP 99.00)",
@@ -164,6 +167,11 @@ TRANSLATIONS = {
         "res_netto_label": "Estimated Total Net Pay:",
         "res_main_label": "To main bank account (after second account transfer):",
         "res_pln_info": "at rate",
+        "res_assumptions_prefix": "Calculation assumptions:",
+        "assump_round_on": "tax rounding to whole DKK: YES",
+        "assump_round_off": "tax rounding to whole DKK: NO",
+        "assump_fp_on": "Feriepenge 12.5%: YES",
+        "assump_fp_off": "Feriepenge 12.5%: NO",
         "res_breakdown": "Detailed Payslip Breakdown (Lønseddel):",
         "row_base": "Base salary",
         "row_ot": "Overtime pay",
@@ -205,7 +213,7 @@ TRANSLATIONS = {
         "charity_title": "❤️ Help Sick Children – Fundacja ISKIERKA",
         "charity_desc": "Opens the official donation page in a new tab. Contributions go directly to Fundacja ISKIERKA.",
         "charity_btn": "Support Fundacja ISKIERKA",
-        "footer": "This calculator provides an estimate. Actual payout may vary slightly depending on payroll system (Zenegy / DataLøn) and payslip terms (Lønseddel)."
+        "footer": "This calculator provides an estimate. Actual payout may vary slightly depending on sector, collective agreement, payroll system (Zenegy / DataLøn) and payslip terms (Lønseddel)."
     }
 }
 
@@ -271,15 +279,14 @@ HTML_TEMPLATE = """
         header h1 { font-size: 1.7rem; color: var(--primary); margin-bottom: 4px; }
         header p { color: #4b5563; font-size: 0.95rem; }
 
-        .ad-slot {
-            background: rgba(248, 250, 252, 0.82);
-            border: 1px dashed #cbd5e1;
-            color: #64748b;
-            text-align: center;
-            padding: 14px 10px;
+        .scope-note {
+            background: rgba(255, 255, 255, 0.82);
+            border-left: 4px solid #64748b;
+            color: #334155;
+            padding: 11px 14px;
             border-radius: 10px;
             margin-bottom: 18px;
-            font-size: 0.82rem;
+            font-size: 0.84rem;
         }
 
         .card {
@@ -391,6 +398,17 @@ HTML_TEMPLATE = """
         .netto-highlight strong { font-size: 2.05rem; color: var(--green); }
         .netto-pln { font-size: 0.96rem; color: #047857; margin-top: 4px; font-weight: 600; }
 
+        .assumptions-bar {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.82rem;
+            color: #475569;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
         .main-account-box {
             background: #eff6ff;
             border: 1px solid #bfdbfe;
@@ -459,7 +477,7 @@ HTML_TEMPLATE = """
         <p>{{ t.header_sub }}</p>
     </header>
 
-    <div class="ad-slot">{{ t.ad_top }}</div>
+    <div class="scope-note">{{ t.scope_note }}</div>
 
     <div class="card">
         <div class="preset-box">
@@ -626,6 +644,12 @@ HTML_TEMPLATE = """
             {% endif %}
         </div>
 
+        <div class="assumptions-bar">
+            <strong>{{ t.res_assumptions_prefix }}</strong>
+            {{ t.assump_fp_on if form.feriepenge else t.assump_fp_off }} ·
+            {{ t.assump_round_on if form.round_taxes else t.assump_round_off }}
+        </div>
+
         {% if result.second_account > 0 %}
         <div class="main-account-box">
             <span>{{ t.res_main_label }}</span>
@@ -775,8 +799,6 @@ HTML_TEMPLATE = """
         <p>{{ t.charity_desc }}</p>
         <a href="https://fundacjaiskierka.pl/wesprzyj/" target="_blank" rel="noopener noreferrer" class="btn-charity">{{ t.charity_btn }}</a>
     </div>
-
-    <div class="ad-slot" style="margin-top: 20px;">{{ t.ad_bottom }}</div>
 
     <footer>{{ t.footer }}</footer>
 </div>
