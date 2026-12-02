@@ -83,6 +83,16 @@ TRANSLATIONS = {
         "row_second_acc": "- Przelew na drugie konto / subkonto",
         "row_main_payout": "Przelew na konto główne",
         "unit_h": "godz.",
+        "gloss_title": "Słowniczek pojęć z duńskiego paska wypłaty (Lønseddel)",
+        "gloss_items": [
+            ("Fradrag", "Kwota wolna od podatku A-skat w danym okresie rozliczeniowym — pomniejsza dochód, od którego liczony jest podatek dochodowy."),
+            ("AM-bidrag (8%)", "Duński podatek na rynek pracy (8%), liczony od wynagrodzenia po odjęciu składki emerytalnej pracownika i ATP."),
+            ("A-skat", "Główny podatek dochodowy potrącany z wypłaty zgodnie z Twoją kartą podatkową (trækprocent) po uwzględnieniu Fradrag."),
+            ("ATP", "Obowiązkowa składka na dodatkowy fundusz emerytalny — zależna od liczby przepracowanych godzin i okresu wypłaty (np. 2 tyg. lub miesiąc)."),
+            ("Feriepenge (12,5%)", "Środki urlopowe odkładane (zwykle 12,5% od wynagrodzenia podlegającego urlopowi) lub wypłacane jako Nettoferiepenge na pasek."),
+            ("Fritvalgskonto", "Elastyczne konto pracownicze (np. w układach branżowych), gdzie firma odkłada procent wynagrodzenia, często wypłacany na konto lub dodawany do urlopu/emerytury."),
+            ("Sygeløn", "Wynagrodzenie za godziny chorobowe — stawka zależy od umowy, stażu lub przepisów i bywa niższa niż stawka godzinowa za pracę.")
+        ],
         "charity_title": "❤️ Pomóż chorym dzieciom – Fundacja ISKIERKA",
         "charity_desc": "Otwiera oficjalną stronę darowizn w nowej karcie. Wpłata trafia bezpośrednio do Fundacji ISKIERKA.",
         "charity_btn": "Wesprzyj Fundację ISKIERKA",
@@ -168,6 +178,16 @@ TRANSLATIONS = {
         "row_second_acc": "- Transfer to second account / sub-account",
         "row_main_payout": "Main bank account payout",
         "unit_h": "hrs",
+        "gloss_title": "Glossary of Danish Payslip Terms (Lønseddel)",
+        "gloss_items": [
+            ("Fradrag", "Tax-free allowance for the pay period — reduces the income subject to A-skat income tax."),
+            ("AM-bidrag (8%)", "Danish labour market tax (8%), calculated on pay after employee pension and ATP contributions."),
+            ("A-skat", "Primary income tax deducted according to your tax card rate (trækprocent) after applying Fradrag."),
+            ("ATP", "Statutory supplementary pension contribution depending on hours worked and pay frequency (e.g. bi-weekly or monthly)."),
+            ("Feriepenge (12.5%)", "Holiday pay accrued (typically 12.5% on eligible pay) or paid out as Nettoferiepenge on your payslip."),
+            ("Fritvalgskonto", "Flexible account in certain collective agreements where a percentage of pay is set aside for payout, holiday, or pension."),
+            ("Sygeløn", "Sick leave pay — rate depends on agreement, seniority, or rules and may be lower than standard working pay.")
+        ],
         "charity_title": "❤️ Help Sick Children – Fundacja ISKIERKA",
         "charity_desc": "Opens the official donation page in a new tab. Contributions go directly to Fundacja ISKIERKA.",
         "charity_btn": "Support Fundacja ISKIERKA",
@@ -374,6 +394,17 @@ HTML_TEMPLATE = """
         tr.deduction td:last-child { color: #dc2626; }
         tr.addition td:last-child { color: var(--green); }
         tr.summary-row td { background: #f8fafc; font-weight: 700; }
+
+        .glossary-list { list-style: none; display: grid; gap: 10px; }
+        .glossary-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 0.88rem;
+            color: #334155;
+        }
+        .glossary-term { font-weight: 700; color: #111827; margin-bottom: 2px; display: block; }
 
         .charity-box {
             background: linear-gradient(135deg, #14532d, #166534);
@@ -700,6 +731,18 @@ HTML_TEMPLATE = """
         </table>
     </div>
     {% endif %}
+
+    <div class="card">
+        <div class="section-title">{{ t.gloss_title }}</div>
+        <ul class="glossary-list">
+            {% for term, desc in t.gloss_items %}
+            <li class="glossary-item">
+                <span class="glossary-term">{{ term }}</span>
+                <span>{{ desc }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
 
     <div class="charity-box">
         <h3>{{ t.charity_title }}</h3>
