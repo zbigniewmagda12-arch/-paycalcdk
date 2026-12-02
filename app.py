@@ -93,6 +93,13 @@ TRANSLATIONS = {
             ("Fritvalgskonto", "Elastyczne konto pracownicze (np. w układach branżowych), gdzie firma odkłada procent wynagrodzenia, często wypłacany na konto lub dodawany do urlopu/emerytury."),
             ("Sygeløn", "Wynagrodzenie za godziny chorobowe — stawka zależy od umowy, stażu lub przepisów i bywa niższa niż stawka godzinowa za pracę.")
         ],
+        "compare_title": "Jak porównać wyliczenie z paskiem wypłaty (Lønseddel)",
+        "compare_items": [
+            ("1. Sprawdź Fradrag i Trækprocent dla konkretnego okresu", "Wpisz kwotę wolną z danego paska (np. na 2 tygodnie lub miesiąc) oraz swój procent podatku z karty podatkowej — nie używaj kwoty z innego okresu."),
+            ("2. Zwróć uwagę na zaokrąglenia i składki", "Systemy takie jak Zenegy czy DataLøn często zaokrąglają AM-bidrag i A-skat do pełnych koron; upewnij się też, czy wpisujesz własny procent emerytury (Pension) i właściwe ATP."),
+            ("3. Dodaj pozycje po podatku i przelewy na drugie konto", "Jeśli na pasku pojawia się Nettoferiepenge, zwrot kosztów albo potrącenia po opodatkowaniu (np. związki, mieszkanie) oraz przelew na inne konto (Overført til), wpisz je w odpowiednich polach sekcji 3."),
+            ("4. Traktuj wynik i przelicznik PLN jako podgląd", "Drobne różnice mogą wynikać ze specyfiki układu zbiorowego lub systemu płacowego, a podgląd w PLN zależy od aktualnego kursu wymiany przy przelewie.")
+        ],
         "charity_title": "❤️ Pomóż chorym dzieciom – Fundacja ISKIERKA",
         "charity_desc": "Otwiera oficjalną stronę darowizn w nowej karcie. Wpłata trafia bezpośrednio do Fundacji ISKIERKA.",
         "charity_btn": "Wesprzyj Fundację ISKIERKA",
@@ -187,6 +194,13 @@ TRANSLATIONS = {
             ("Feriepenge (12.5%)", "Holiday pay accrued (typically 12.5% on eligible pay) or paid out as Nettoferiepenge on your payslip."),
             ("Fritvalgskonto", "Flexible account in certain collective agreements where a percentage of pay is set aside for payout, holiday, or pension."),
             ("Sygeløn", "Sick leave pay — rate depends on agreement, seniority, or rules and may be lower than standard working pay.")
+        ],
+        "compare_title": "How to Compare the Estimate with Your Payslip (Lønseddel)",
+        "compare_items": [
+            ("1. Check Fradrag and Trækprocent for the specific pay period", "Enter the allowance shown on that exact payslip (bi-weekly or monthly) along with your tax card rate rather than numbers from a different period."),
+            ("2. Watch tax rounding and pension/ATP entries", "Payroll systems like Zenegy or DataLøn often round AM-bidrag and A-skat to whole DKK; verify your own pension percentage and ATP amount."),
+            ("3. Include post-tax adjustments and second-account transfers", "If your payslip lists Nettoferiepenge, expense reimbursements, post-tax deductions, or a transfer to another account (Overført til), enter them in Section 3."),
+            ("4. Treat the result and PLN preview as an estimate", "Minor differences can occur due to collective agreements or payroll setups, and PLN values depend on the transfer exchange rate used.")
         ],
         "charity_title": "❤️ Help Sick Children – Fundacja ISKIERKA",
         "charity_desc": "Opens the official donation page in a new tab. Contributions go directly to Fundacja ISKIERKA.",
@@ -739,6 +753,18 @@ HTML_TEMPLATE = """
             <li class="glossary-item">
                 <span class="glossary-term">{{ term }}</span>
                 <span>{{ desc }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <div class="section-title">{{ t.compare_title }}</div>
+        <ul class="glossary-list">
+            {% for heading, body in t.compare_items %}
+            <li class="glossary-item">
+                <span class="glossary-term">{{ heading }}</span>
+                <span>{{ body }}</span>
             </li>
             {% endfor %}
         </ul>
